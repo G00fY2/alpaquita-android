@@ -8,7 +8,7 @@ ARG ANDROID_IMAGE_ARCH=x86_64
 ARG ANDROID_HOME=/opt/android/sdk
 ARG ANDROID_USER_HOME_BASE=/opt/android/user
 
-FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.0.3-glibc@sha256:dca96487d9eee87e5f81c00d9304757175b484a7d67845b9e682220fb983ca7d AS builder
+FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1-glibc@sha256:ee4646524f308cee1aca17f0c88246b0b00b7979e1bb3bc4a82cb0cf719cca4c AS builder
 
 ARG ANDROID_HOME
 ARG ANDROID_USER_HOME_BASE
