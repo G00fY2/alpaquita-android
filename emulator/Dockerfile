@@ -8,7 +8,7 @@ ARG ANDROID_IMAGE_ARCH=x86_64
 ARG ANDROID_HOME=/opt/android/sdk
 ARG ANDROID_USER_HOME_BASE=/opt/android/user
 
-FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1-glibc@sha256:ee4646524f308cee1aca17f0c88246b0b00b7979e1bb3bc4a82cb0cf719cca4c AS builder
+FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1_5-glibc@sha256:fb2b6c1b6ca5d89b580ba82083c66fcb4c282bc74472bf65c4acb6eee736ee08 AS builder
 
 ARG ANDROID_HOME
 ARG ANDROID_USER_HOME_BASE
@@ -58,7 +58,7 @@ RUN rm -rf \
     "${ANDROID_HOME}"/emulator/qemu/linux-x86_64/qemu-system-i386* \
     "${ANDROID_HOME}/emulator/qemu/linux-x86_64/qemu-system-x86_64"
 
-FROM ghcr.io/bell-sw/alpaquita-linux-base:glibc@sha256:cad4bd13230b6c3443635ea295f6e281902a3d5dbe6491a96a464e8e492cb4a0 AS emulator
+FROM ghcr.io/bell-sw/alpaquita-linux-base:glibc@sha256:01a14224b4eca0476a5f7714bcf2318200ed5f33dd6824c6076e1baabb7322c5 AS emulator
 
 ARG ANDROID_HOME
 ARG ANDROID_USER_HOME_BASE
