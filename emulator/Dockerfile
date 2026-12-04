@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # check=experimental=all;error=true
 
 ARG ANDROID_IMAGE_VERSION
@@ -8,7 +8,7 @@ ARG ANDROID_IMAGE_ARCH=x86_64
 ARG ANDROID_HOME=/opt/android/sdk
 ARG ANDROID_USER_HOME_BASE=/opt/android/user
 
-FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.4_9-glibc@sha256:15040ae05e80cf034bb4e8def353eb2563228a39581545ea6c24faf4baf7a439 AS builder
+FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1-glibc@sha256:ee4646524f308cee1aca17f0c88246b0b00b7979e1bb3bc4a82cb0cf719cca4c AS builder
 
 ARG ANDROID_HOME
 ARG ANDROID_USER_HOME_BASE
@@ -58,7 +58,7 @@ RUN rm -rf \
     "${ANDROID_HOME}"/emulator/qemu/linux-x86_64/qemu-system-i386* \
     "${ANDROID_HOME}/emulator/qemu/linux-x86_64/qemu-system-x86_64"
 
-FROM ghcr.io/bell-sw/alpaquita-linux-base:glibc@sha256:45672d574d3d9facbd97fa6d59b18e5609b89d2017210a6cfffeb237f135e19f AS emulator
+FROM ghcr.io/bell-sw/alpaquita-linux-base:glibc@sha256:cad4bd13230b6c3443635ea295f6e281902a3d5dbe6491a96a464e8e492cb4a0 AS emulator
 
 ARG ANDROID_HOME
 ARG ANDROID_USER_HOME_BASE
