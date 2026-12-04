@@ -35,13 +35,13 @@ docker pull ghcr.io/g00fy2/alpaquita-android:latest
 
 ## Image Matrix & Tagging
 
-The matrix always covers the three most recent stable major Android API levels, each paired with JDK 26, 25, and 21. When Google ships a new major API level, it's added at the top and the oldest one drops off; minor SDK and platform revisions roll forward automatically, no separate action needed.
+The matrix always covers the three most recent stable major Android API levels, each paired with JDK 27, 25, and 21. When Google ships a new major API level, it's added at the top and the oldest one drops off; minor SDK and platform revisions roll forward automatically, no separate action needed.
 
 | Android API | Platform version | Java versions    | Example tags                                |
-|-------------|------------------|------------------|---------------------------------------------|
-| 37 (latest) | `37.1` / `37.0`  | JDK 26 / 25 / 21 | `android-37.1-jdk26` … `android-37.0-jdk21` |
-| 36          | `36.1` / `36`    | JDK 26 / 25 / 21 | `android-36.1-jdk26` … `android-36-jdk21`   |
-| 35          | `35`             | JDK 26 / 25 / 21 | `android-35-jdk26` … `android-35-jdk21`     |
+|-------------|--------------------------|------------------|---------------------------------------------|
+| 37 (latest) | `37.2` /`37.1` / `37.0`  | JDK 27 / 25 / 21 | `android-37.1-jdk27` … `android-37.0-jdk21` |
+| 36          | `36.1` / `36`    | JDK 27 / 25 / 21 | `android-36.1-jdk27` … `android-36-jdk21`   |
+| 35          | `35`             | JDK 27 / 25 / 21 | `android-35-jdk27` … `android-35-jdk21`     |
 
 - **Rolling tags** - `android-<api>-jdk<java>` - always point to the latest build for that API/JDK combo.
 - **Immutable tags** - `android-<api>-jdk<java>-v<year>.<release>.<patch>` - pinned forever, for production use.
