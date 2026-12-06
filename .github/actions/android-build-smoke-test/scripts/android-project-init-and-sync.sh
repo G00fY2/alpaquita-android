@@ -48,6 +48,10 @@ echo "--- Workaround: set compileSdk to android-37.0 (AGP platform hash bug) ---
 sed -i -E 's/^(\s*)compileSdk\s*=\s*37\s*$/\1compileSdk {\n\1    version = release(37) { minorApiLevel = 0 }\n\1}/' app/build.gradle.kts
 grep -q 'minorApiLevel = 0' app/build.gradle.kts || echo "INFO: compileSdk workaround not applied"
 
+echo "--- Workaround: replace mavenCentral() with mirror for CI rate limits ---"
+sed -i -E 's|^(\s*)mavenCentral\(\)\s*$|\1maven("https://maven-central.storage-download.googleapis.com/maven2/")|' settings.gradle.kts
+grep -q 'maven-central.storage-download.googleapis.com' settings.gradle.kts || echo "INFO: Maven Central mirror workaround not applied"
+
 echo "--- Container: Initialize the Gradle wrapper ---"
 ./gradlew --version --no-daemon
 

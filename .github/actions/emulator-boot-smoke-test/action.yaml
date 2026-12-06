@@ -26,6 +26,10 @@ runs:
         sudo udevadm control --reload-rules
         sudo udevadm trigger --name-match=kvm
 
+    - name: 'Remove unused .NET runtime and libs to make sure the runner has enough free space'
+      shell: bash
+      run: sudo rm -rf /usr/share/dotnet
+
     - name: 'Check if Emulator boots successfully'
       shell: bash
       run: |
