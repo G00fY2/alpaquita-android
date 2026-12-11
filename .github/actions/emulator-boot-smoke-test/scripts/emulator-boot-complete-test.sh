@@ -36,13 +36,19 @@ on_exit() {
 
     if [[ -n "$container_id" ]]; then
         local container_logs
-        container_logs=$(docker logs "$container_id" 2>&1 || true)
+        local log_status=0
+        container_logs=$(docker logs "$container_id" 2>&1) || log_status=$?
 
         {
             echo "### Host: Emulator container logs ###"
             echo "$container_logs"
 
-            if ! verify_emulator_logs "$container_logs" && ((exit_code == 0)); then
+            if ((log_status != 0)); then
+                echo "ERROR: Failed to fetch container logs (exit code: $log_status)." >&2
+                if ((exit_code == 0)); then
+                    exit_code=1
+                fi
+            elif ! verify_emulator_logs "$container_logs" && ((exit_code == 0)); then
                 exit_code=1
             fi
         } 2>&1
