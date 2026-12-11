@@ -3,9 +3,9 @@ set -eu
 
 # --- Configuration (override via environment variables) ---
 emulator_name="${EMULATOR_NAME:?}"
-emulator_ram="${EMULATOR_RAM:-2560}"
-emulator_cores="${EMULATOR_CORES:-2}"
-emulator_timezone="${EMULATOR_TIMEZONE:-Etc/UTC}"
+emulator_ram="${EMULATOR_RAM:?}"
+emulator_cores="${EMULATOR_CORES:?}"
+emulator_timezone="${EMULATOR_TIMEZONE:?}"
 
 emu_pid=""
 
