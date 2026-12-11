@@ -3,55 +3,39 @@ vulnerabilities:
   - id: CVE-2021-22569
     purls:
       - "pkg:maven/com.google.protobuf/protobuf-java"
-    statement: "Internal protobuf dependency in Kotlin compiler. Low risk in CI environment."
+    statement: "Internal protobuf dependency in Kotlin compiler. Low risk in isolated CI builds."
 
   # Reported: https://issuetracker.google.com/issues/482060894
   - id: CVE-2024-7254
     purls:
       - "pkg:maven/com.google.protobuf/protobuf-java"
-    statement: "StackOverflow vulnerability in protobuf parser. Not exploitable during standard Android builds."
-
-  # Reported: https://issuetracker.google.com/issues/510740134
-  - id: CVE-2026-5598
-    purls:
-      - "pkg:maven/org.bouncycastle/bcprov-jdk18on"
-    statement: "Private key leakage in Bouncy Castle. Bundled by Google in cmdline-tools. Low risk in CI environment."
-
-  - id: CVE-2025-14813
-    purls:
-      - "pkg:maven/org.bouncycastle/bcprov-jdk18on"
-    statement: "GOSTCTR vulnerability in Bouncy Castle. Bundled by Google in cmdline-tools. Low risk in CI environment."
-
-  - id: CVE-2026-8763
-    purls:
-      - "pkg:maven/org.bouncycastle/bcprov-jdk18on"
-    statement: "Name Constraints bypass in Bouncy Castle. Bundled by Google in cmdline-tools. Low risk in CI environment."
-
-  - id: CVE-2026-13506
-    purls:
-      - "pkg:maven/org.bouncycastle/bcprov-jdk18on"
-    statement: "Denial of Service in Bouncy Castle. Bundled by Google in cmdline-tools. Low risk in CI environment."
-
-  - id: GHSA-2r2c-cx56-8933
-    purls:
-      - "pkg:maven/org.jline/jline-remote-telnet"
-    statement: "Internal dependency of the Kotlin compiler. The Telnet server component is never started, used, or exposed during CI builds."
-
-  - id: GHSA-47qp-hqvx-6r3f
-    purls:
-      - "pkg:maven/org.jline/jline-remote-telnet"
-    statement: "Internal dependency of the Kotlin compiler. The Telnet server component is never started, used, or exposed during CI builds."
+    statement: "Protobuf parser StackOverflow. Not exploitable during standard Android CI builds."
 
   - id: CVE-2026-56740
     purls:
       - "pkg:maven/org.jline/jline-remote-telnet"
-    statement: "Internal dependency of the Kotlin compiler. The Telnet server component is never started, used, or exposed during CI builds."
+    statement: "Bundled in Kotlin compiler. Telnet server component is never started or exposed in CI."
 
   - id: CVE-2026-56741
     purls:
       - "pkg:maven/org.jline/jline-remote-telnet"
-    statement: "Internal dependency of the Kotlin compiler. The Telnet server component is never started, used, or exposed during CI builds."
+    statement: "Bundled in Kotlin compiler. Telnet server component is never started or exposed in CI."
+
+  - id: CVE-2026-106451
+    purls:
+      - "pkg:maven/at.yawk.lz4/lz4-java"
+    statement: "Bundled in intellij-core-mvn.jar. Local tmp race mitigated by isolated ephemeral CI containers."
+
+  - id: CVE-2026-77422
+    purls:
+      - "pkg:maven/org.jline/jline-builtins"
+    statement: "Bundled in kotlin-compiler-mvn.jar. Built-in grep regex DoS not exposed to untrusted input in CI."
+
+  - id: CVE-2026-77423
+    purls:
+      - "pkg:maven/org.jline/jline-builtins"
+    statement: "Bundled in kotlin-compiler-mvn.jar. Built-in regex DoS not exposed to untrusted input in CI."
 
 misconfigurations:
   - id: DS-0002
-    statement: "Dedicated CI build image where root access is required for pipeline tasks. User execution is managed by the CI runner."
+    statement: "Dedicated CI build image requiring root for pipeline tasks; execution managed by CI runner."
