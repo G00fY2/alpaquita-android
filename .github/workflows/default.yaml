@@ -331,6 +331,7 @@ jobs:
         ANDROID_PLATFORM_TOOLS_VERSION=${{ needs.setup.outputs.emu_platform_tools_version }}
         ANDROID_EMULATOR_VERSION=${{ needs.setup.outputs.emulator_version }}
         ANDROID_IMAGE_VERSION=${{ matrix.system_image_version }}
+        DEFAULT_EMULATOR_RAM=${{ matrix.system_image_version >= 37 && 4096 || 2560 }}
 
     steps:
       - name: "Checkout repository"

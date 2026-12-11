@@ -7,6 +7,7 @@ ARG ANDROID_IMAGE_VARIANT=google_atd
 ARG ANDROID_IMAGE_ARCH=x86_64
 ARG ANDROID_HOME=/opt/android/sdk
 ARG ANDROID_USER_HOME_BASE=/opt/android/user
+ARG DEFAULT_EMULATOR_RAM
 
 FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1_5-glibc@sha256:fb2b6c1b6ca5d89b580ba82083c66fcb4c282bc74472bf65c4acb6eee736ee08 AS builder
 
@@ -62,10 +63,11 @@ FROM ghcr.io/bell-sw/alpaquita-linux-base:glibc@sha256:01a14224b4eca0476a5f7714b
 
 ARG ANDROID_HOME
 ARG ANDROID_USER_HOME_BASE
-ARG ANDROID_DEVICE_PROFILE
 ARG ANDROID_IMAGE_VERSION
 ARG ANDROID_IMAGE_VARIANT
 ARG ANDROID_IMAGE_ARCH
+ARG ANDROID_DEVICE_PROFILE
+ARG DEFAULT_EMULATOR_RAM
 
 LABEL org.opencontainers.image.description="Minimal Android Headless Emulator image (Alpaquita). Self-updating via Renovate automerge." \
       org.opencontainers.image.licenses="MIT AND LicenseRef-Android-SDK" \
@@ -74,10 +76,14 @@ LABEL org.opencontainers.image.description="Minimal Android Headless Emulator im
 
 ENV ANDROID_HOME=${ANDROID_HOME}
 ENV ANDROID_USER_HOME=${ANDROID_USER_HOME_BASE}/.android
-ENV EMULATOR_NAME=${ANDROID_DEVICE_PROFILE}
 ENV ANDROID_EMULATOR_HOME=${ANDROID_USER_HOME}
 ENV ANDROID_AVD_HOME=${ANDROID_USER_HOME}/avd
 ENV PATH=${PATH}:${ANDROID_HOME}/emulator:${ANDROID_HOME}/platform-tools
+
+ENV EMULATOR_NAME=${ANDROID_DEVICE_PROFILE}
+ENV EMULATOR_RAM=${DEFAULT_EMULATOR_RAM}
+ENV EMULATOR_CORES=2
+ENV EMULATOR_TIMEZONE=Etc/UTC
 
 RUN --mount=type=bind,source=scripts/setup-alpaquita.sh,target=/tmp/setup-alpaquita.sh \
     /bin/sh /tmp/setup-alpaquita.sh
