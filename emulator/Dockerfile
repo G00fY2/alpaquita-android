@@ -59,7 +59,7 @@ RUN rm -rf \
     "${ANDROID_HOME}"/emulator/qemu/linux-x86_64/qemu-system-i386* \
     "${ANDROID_HOME}/emulator/qemu/linux-x86_64/qemu-system-x86_64"
 
-FROM ghcr.io/bell-sw/alpaquita-linux-base:glibc@sha256:01a14224b4eca0476a5f7714bcf2318200ed5f33dd6824c6076e1baabb7322c5 AS emulator
+FROM ghcr.io/bell-sw/alpaquita-linux-base:glibc@sha256:df7d350af810cb31b94477226779c36aedb593d0d2ed54e06c80ce059e6c7232 AS emulator
 
 ARG ANDROID_HOME
 ARG ANDROID_USER_HOME_BASE
