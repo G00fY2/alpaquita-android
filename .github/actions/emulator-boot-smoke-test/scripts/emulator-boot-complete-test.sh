@@ -127,10 +127,9 @@ if [[ "$disable_ime" == "true" || "$disable_ime" == "TRUE" ]]; then
         echo "$enabled_imes" >&2
         exit 1
     fi
+    echo "### Host: All input methods are disabled ###"
 else
     echo "### Host: EMULATOR_DISABLE_IME=${disable_ime}, skipping input method check ###"
 fi
-
-echo "### Host: Found $package_count packages. Emulator boot test finished successfully ###"
 
 echo "### Host: Found $package_count packages. Emulator boot test finished successfully ###"

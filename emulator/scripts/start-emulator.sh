@@ -45,7 +45,7 @@ disable_animations() {
     " >/dev/null || fail_boot "could not disable animations"
 }
 
-# Disable all enabled input methods (e.g. Gboard and its toolbar)
+# Disable all enabled input methods (e.g. AOSP IME or Gboard)
 disable_ime() {
     imes=$(adb shell ime list -s) || fail_boot "could not list input methods"
     disable_cmds=$(printf '%s\n' "$imes" | tr -d '\r' | sed "/./s/.*/ime disable '&' \&\&/")
