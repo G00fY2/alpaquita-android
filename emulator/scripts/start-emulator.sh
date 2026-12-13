@@ -47,8 +47,20 @@ disable_animations() {
 
 # Disable all enabled input methods (e.g. AOSP IME or Gboard)
 disable_ime() {
-    imes=$(adb shell ime list -s) || fail_boot "could not list input methods"
-    disable_cmds=$(printf '%s\n' "$imes" | tr -d '\r' | sed "/./s/.*/ime disable '&' \&\&/")
+    waited=0
+    imes=""
+    while [ -z "$imes" ]; do
+        out=$(adb shell ime list -s) || fail_boot "could not list input methods"
+        imes=$(printf '%s\n' "$out" | tr -d '\r')
+        if [ -z "$imes" ]; then
+            waited=$((waited + 1))
+            if [ "$waited" -ge 30 ]; then
+                fail_boot "no input method became available within 30 seconds"
+            fi
+            sleep 1
+        fi
+    done
+    disable_cmds=$(printf '%s\n' "$imes" | sed "s/.*/ime disable '&' \&\&/")
     adb shell "
         ${disable_cmds}
         true
