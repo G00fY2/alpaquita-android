@@ -112,6 +112,7 @@ if ((package_count == 0)); then
     echo "$installed_packages" >&2
     exit 1
 fi
+echo "### Host: Found $package_count packages ###"
 
 disable_ime=$(docker exec "$container_id" printenv EMULATOR_DISABLE_IME)
 
@@ -132,4 +133,4 @@ else
     echo "### Host: EMULATOR_DISABLE_IME=${disable_ime}, skipping input method check ###"
 fi
 
-echo "### Host: Found $package_count packages. Emulator boot test finished successfully ###"
+echo "### Host: Emulator boot test finished successfully ###"
