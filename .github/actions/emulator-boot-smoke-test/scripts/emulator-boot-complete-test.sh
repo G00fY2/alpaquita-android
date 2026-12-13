@@ -114,6 +114,17 @@ if ((package_count == 0)); then
 fi
 echo "### Host: Found $package_count packages ###"
 
+echo "### Host: Checking that animations are disabled ###"
+for setting in window_animation_scale transition_animation_scale animator_duration_scale; do
+    value_output=$(docker exec "$container_id" adb shell settings get global "$setting")
+    value=$(tr -d '\r' <<<"$value_output")
+    if [[ "$value" != "0" && "$value" != "0.0" ]]; then
+        echo "ERROR: ${setting} is '${value}', expected 0" >&2
+        exit 1
+    fi
+done
+echo "### Host: All animations are disabled ###"
+
 disable_ime=$(docker exec "$container_id" printenv EMULATOR_DISABLE_IME)
 
 if [[ "$disable_ime" == "true" || "$disable_ime" == "TRUE" ]]; then
