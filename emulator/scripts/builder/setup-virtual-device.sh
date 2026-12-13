@@ -28,5 +28,5 @@ replace_line() {
 }
 
 replace_line "hw.lcd.height=2400" "hw.lcd.height=1600"
-replace_line "hw.lcd.width=1080"  "hw.lcd.width=720"
+replace_line "hw.lcd.width=1080" "hw.lcd.width=720"
 replace_line "hw.lcd.density=420" "hw.lcd.density=280"
