@@ -82,9 +82,9 @@ emu_pid=$!
         sleep 1
     done
     disable_animations
-    if [ "$emulator_disable_ime" = "true" ]; then
-        disable_ime
-    fi
+    case "$emulator_disable_ime" in
+    true | TRUE) disable_ime ;;
+    esac
     : >/tmp/emulator-ready
     log "Emulator ready"
 ) &

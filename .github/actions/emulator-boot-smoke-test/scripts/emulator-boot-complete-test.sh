@@ -115,7 +115,7 @@ fi
 
 disable_ime=$(docker exec "$container_id" printenv EMULATOR_DISABLE_IME)
 
-if [[ "${disable_ime,,}" == "true" ]]; then
+if [[ "$disable_ime" == "true" || "$disable_ime" == "TRUE" ]]; then
     echo "### Host: Checking that all input methods are disabled ###"
     echo "Available input methods (for reference):"
     docker exec "$container_id" adb shell ime list -a -s
