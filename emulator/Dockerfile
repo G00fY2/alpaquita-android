@@ -87,6 +87,7 @@ ENV EMULATOR_NAME=${ANDROID_DEVICE_NAME}
 ENV EMULATOR_RAM=${DEFAULT_EMULATOR_RAM}
 ENV EMULATOR_CORES=2
 ENV EMULATOR_TIMEZONE=Etc/UTC
+ENV EMULATOR_DISABLE_IME=true
 
 RUN --mount=type=bind,source=scripts/setup-alpaquita.sh,target=/tmp/setup-alpaquita.sh \
     /bin/sh /tmp/setup-alpaquita.sh

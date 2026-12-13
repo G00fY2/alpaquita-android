@@ -6,10 +6,19 @@ emulator_name="${EMULATOR_NAME:?}"
 emulator_ram="${EMULATOR_RAM:?}"
 emulator_cores="${EMULATOR_CORES:?}"
 emulator_timezone="${EMULATOR_TIMEZONE:?}"
+emulator_disable_ime="${EMULATOR_DISABLE_IME:?}"
 
 emu_pid=""
 
 log() { echo "[entrypoint] $*"; }
+
+# Mark the start as failed and stop the emulator. Only used inside the boot subshell.
+fail_boot() {
+    log "ERROR: $*"
+    : >/tmp/emulator-failed
+    kill "$emu_pid"
+    exit 1
+}
 
 if [ "$#" -gt 0 ]; then
     log "WARNING: ignoring unsupported arguments: $*. Configure the image via environment variables."
@@ -33,12 +42,17 @@ disable_animations() {
         settings put global window_animation_scale 0 &&
         settings put global transition_animation_scale 0 &&
         settings put global animator_duration_scale 0
-    " >/dev/null || {
-        log "ERROR: could not disable animations"
-        : >/tmp/emulator-failed
-        kill "$emu_pid"
-        exit 1
-    }
+    " >/dev/null || fail_boot "could not disable animations"
+}
+
+# Disable all enabled input methods (e.g. Gboard and its toolbar)
+disable_ime() {
+    imes=$(adb shell ime list -s) || fail_boot "could not list input methods"
+    disable_cmds=$(printf '%s\n' "$imes" | tr -d '\r' | sed "/./s/.*/ime disable '&' \&\&/")
+    adb shell "
+        ${disable_cmds}
+        true
+    " >/dev/null || fail_boot "could not disable input methods"
 }
 
 rm -f /tmp/emulator-ready /tmp/emulator-failed
@@ -63,14 +77,14 @@ emu_pid=$!
     until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; do
         waited=$((waited + 1))
         if [ "$waited" -ge 300 ]; then
-            log "ERROR: emulator did not finish booting within 300 seconds"
-            : >/tmp/emulator-failed
-            kill "$emu_pid"
-            exit 1
+            fail_boot "emulator did not finish booting within 300 seconds"
         fi
         sleep 1
     done
     disable_animations
+    if [ "$emulator_disable_ime" = "true" ]; then
+        disable_ime
+    fi
     : >/tmp/emulator-ready
     log "Emulator ready"
 ) &
