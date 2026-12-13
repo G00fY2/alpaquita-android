@@ -112,5 +112,25 @@ if ((package_count == 0)); then
     echo "$installed_packages" >&2
     exit 1
 fi
+echo "### Host: Found $package_count packages ###"
 
-echo "### Host: Found $package_count packages. Emulator boot test finished successfully ###"
+disable_ime=$(docker exec "$container_id" printenv EMULATOR_DISABLE_IME)
+
+if [[ "$disable_ime" == "true" || "$disable_ime" == "TRUE" ]]; then
+    echo "### Host: Checking that all input methods are disabled ###"
+    echo "Available input methods (for reference):"
+    docker exec "$container_id" adb shell ime list -a -s
+
+    ime_output=$(docker exec "$container_id" adb shell ime list -s)
+    enabled_imes=$(tr -d '\r' <<<"$ime_output")
+    if [[ -n "$enabled_imes" ]]; then
+        echo "ERROR: Input methods still enabled:" >&2
+        echo "$enabled_imes" >&2
+        exit 1
+    fi
+    echo "### Host: All input methods are disabled ###"
+else
+    echo "### Host: EMULATOR_DISABLE_IME=${disable_ime}, skipping input method check ###"
+fi
+
+echo "### Host: Emulator boot test finished successfully ###"
