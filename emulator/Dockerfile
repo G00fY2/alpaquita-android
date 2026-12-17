@@ -10,7 +10,7 @@ ARG ANDROID_HOME=/opt/android/sdk
 ARG ANDROID_USER_HOME_BASE=/opt/android/user
 ARG DEFAULT_EMULATOR_RAM
 
-FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1_5-glibc@sha256:73b649f621d86932b5722d84cdeb12a74632562c08eff0537e950cb2fb41cc99 AS builder
+FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1_5-glibc@sha256:934e82f80459a49d7806b94c89834beb9e57ff28e2f7b029e5fe85e2687abfb4 AS builder
 
 ARG ANDROID_HOME
 ARG ANDROID_USER_HOME_BASE

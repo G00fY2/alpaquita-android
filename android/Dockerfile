@@ -3,9 +3,9 @@
 
 ARG BASE_IMAGE=jdk25
 
-FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-21.0.13.1_5-glibc@sha256:69875b0e1b374325c9d4e3ab2fd9111e1482dc09a37eb29f2caf28dceacb47d6 AS jdk21
-FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1_5-glibc@sha256:73b649f621d86932b5722d84cdeb12a74632562c08eff0537e950cb2fb41cc99 AS jdk25
-FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-27.0.1.1_5-glibc@sha256:c11570509c758b1583d6190aea8871f657f8e1cfc3f3e247bb4ea75d1f5a7edb AS jdk27
+FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-21.0.13.1_5-glibc@sha256:02c82339ff6401ea76b76c9a20b85159c04a021cb5eda717ec638a406aee04ab AS jdk21
+FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-25.0.5.1_5-glibc@sha256:934e82f80459a49d7806b94c89834beb9e57ff28e2f7b029e5fe85e2687abfb4 AS jdk25
+FROM ghcr.io/bell-sw/liberica-runtime-container:jdk-27.0.1.1_5-glibc@sha256:350ee2234630f1ec5610ef20ac3e084c2cb7b86eb3cf12082264e6cf60e63305 AS jdk27
 
 FROM ${BASE_IMAGE}
 
